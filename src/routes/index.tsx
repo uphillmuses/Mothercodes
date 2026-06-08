@@ -1,29 +1,61 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { Header } from "@/components/site/Header";
+import { Hero } from "@/components/sections/Hero";
+import {
+  WhatIs,
+  WhyItMatters,
+  Process,
+  Listen,
+  WhoFor,
+  About,
+  WhatYouReceive,
+  Testimonials,
+  Pricing,
+  LeadMagnet,
+  Faq,
+  FinalCta,
+  Footer,
+} from "@/components/sections/Sections";
+
+const TITLE = "Mother Codes — A personal song, created by you, for your child";
+const DESCRIPTION =
+  "Mother Codes is a guided creative process for mothers and mothers-to-be to shape their feelings into a meaningful, personal song for their child. No musical experience required.";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="bg-ivory text-charcoal">
+      <Header />
+      <main>
+        <Hero />
+        <WhatIs />
+        <WhyItMatters />
+        <Process />
+        <Listen />
+        <WhoFor />
+        <About />
+        <WhatYouReceive />
+        <Testimonials />
+        <Pricing />
+        <LeadMagnet />
+        <Faq />
+        <FinalCta />
+      </main>
+      <Footer />
     </div>
   );
 }
