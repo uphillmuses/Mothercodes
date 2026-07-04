@@ -47,7 +47,10 @@
   --color-sand-deep: var(--sand-deep);
   --color-sage: var(--sage);
   --color-gold: var(--gold);
+  --color-chartreuse: var(--chartreuse);
+  --color-chartreuse-deep: var(--chartreuse-deep);
   --color-taupe: var(--taupe);
+  --color-greige: var(--greige);
   --color-charcoal: var(--charcoal);
 
   --color-chart-1: var(--chart-1);
