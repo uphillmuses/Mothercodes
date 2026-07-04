@@ -80,7 +80,10 @@
   --sand-deep: oklch(0.885 0.022 82);
   --sage: oklch(0.74 0.03 135);
   --gold: oklch(0.78 0.085 88);
+  --chartreuse: oklch(0.845 0.115 108);
+  --chartreuse-deep: oklch(0.8 0.125 106);
   --taupe: oklch(0.72 0.022 80);
+  --greige: oklch(0.78 0.014 75);
   --charcoal: oklch(0.33 0.012 70);
 
   /* Semantic mapping */
