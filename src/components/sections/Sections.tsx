@@ -9,7 +9,13 @@ import {
 import { Reveal } from "@/components/site/Reveal";
 import { CTA } from "@/components/site/CTA";
 import { Logo } from "@/components/site/Logo";
-import { ImagePlaceholder } from "@/components/site/ImagePlaceholder";
+import { Photo } from "@/components/site/Photo";
+import stillWater from "@/assets/photos/photo-46.jpg";
+import bellyWater from "@/assets/photos/photo-299.jpg";
+import babyFoot from "@/assets/photos/felix-515.jpg";
+import gardenMother from "@/assets/photos/felix-292.jpg";
+import poolMother from "@/assets/photos/felix-501.jpg";
+import grassMother from "@/assets/photos/felix-352.jpg";
 import { submitDiscoveryRequest } from "@/lib/forms.functions";
 import { SPOTIFY_EMBED_URL, WEBSITE_LABEL, WEBSITE_URL } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -98,11 +104,11 @@ export function GiftLegacy() {
           </div>
         </Reveal>
         <Reveal delay={120} className="relative min-h-[60vh]">
-          <ImagePlaceholder
-            label="Mother resting in still water"
+          <Photo
+            src={stillWater}
+            alt="Mother-to-be resting in still water with her eyes closed"
             ratio="3 / 4"
             rounded={false}
-            tone="sage"
             className="h-full"
           />
           <Flower className="absolute right-6 top-6 h-6 w-6 text-ivory/90" />
@@ -308,10 +314,10 @@ export function WhatYouReceive() {
           <Logo className="mt-12 h-9 text-ivory/90" />
         </Reveal>
         <Reveal delay={120} className="grid grid-cols-2 gap-4">
-          <ImagePlaceholder label="Belly in golden water" ratio="1 / 1" tone="taupe" />
-          <ImagePlaceholder label="Mother walking the shore" ratio="1 / 1" tone="sage" />
-          <ImagePlaceholder label="Mother in white, black & white" ratio="1 / 1" tone="sand" />
-          <ImagePlaceholder label="Mother and partner in water" ratio="1 / 1" tone="taupe" />
+          <Photo src={bellyWater} alt="Pregnant mother looking down at her belly in water" ratio="1 / 1" />
+          <Photo src={babyFoot} alt="A baby's foot touching the surface of the water" ratio="1 / 1" />
+          <Photo src={poolMother} alt="Mother sitting by the water holding her baby" ratio="1 / 1" />
+          <Photo src={gardenMother} alt="Mother looking at her baby in a sunlit garden" ratio="1 / 1" />
         </Reveal>
       </div>
     </section>
@@ -431,11 +437,11 @@ export function Testimonials() {
       <div className="mx-auto grid max-w-4xl gap-6 sm:grid-cols-2">
         {testimonials.map((t, i) => (
           <Reveal as="figure" key={i} delay={i * 100} className="relative overflow-hidden rounded-sm">
-            <ImagePlaceholder
-              label="Mother and child, candid"
+            <Photo
+              src={i % 2 === 0 ? grassMother : poolMother}
+              alt="Mother and child together outdoors"
               ratio="3 / 4"
               rounded={false}
-              tone={i % 2 === 0 ? "sage" : "taupe"}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/10 to-transparent" />
             <figcaption className="absolute inset-x-0 bottom-0 p-7 text-center text-ivory">
@@ -489,7 +495,7 @@ export function About() {
           </div>
         </Reveal>
         <Reveal delay={120}>
-          <ImagePlaceholder label="Portrait of Hilda in golden light" ratio="4 / 5" tone="taupe" />
+          <Photo src={gardenMother} alt="Hilda with her baby in warm garden light" ratio="4 / 5" />
         </Reveal>
       </div>
     </section>
