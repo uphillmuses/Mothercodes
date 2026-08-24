@@ -1,21 +1,17 @@
 import { cn } from "@/lib/utils";
 
-/** The Mother Codes sprout mark. */
+/** The Mother Codes mark — two rising leaves beneath a single seed. */
 export function Logo({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 48 40"
+      viewBox="0 0 100 80"
       className={cn("h-8 w-auto", className)}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.4"
-      strokeLinecap="round"
+      fill="currentColor"
       aria-hidden="true"
     >
-      <path d="M24 38 V20" />
-      <path d="M24 24 C24 16 18 12 8 12 C8 20 14 24 24 24 Z" />
-      <path d="M24 24 C24 16 30 12 40 12 C40 20 34 24 24 24 Z" />
-      <path d="M24 20 C24 14 21 10 24 4 C27 10 24 14 24 20 Z" />
+      <circle cx="50" cy="10" r="9" />
+      <path d="M50 77 C34 58 14 50 4 24 C24 29 44 47 50 77 Z" />
+      <path d="M50 77 C66 58 86 50 96 24 C76 29 56 47 50 77 Z" />
     </svg>
   );
 }
