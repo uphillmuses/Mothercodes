@@ -1,5 +1,6 @@
 import { CTA } from "@/components/site/CTA";
 import { Logo } from "@/components/site/Logo";
+import heroPhoto from "@/assets/photos/photo-45.jpg";
 
 export function Hero() {
   return (
@@ -7,16 +8,13 @@ export function Hero() {
       id="top"
       className="relative flex min-h-[100svh] items-center justify-center overflow-hidden"
     >
-      {/* Photo placeholder — swap for your golden-hour hero image */}
-      <div
-        role="img"
-        aria-label="Mother-to-be cradling her belly in warm, golden light by the water"
-        className="absolute inset-0 bg-gradient-to-br from-taupe via-sand-deep to-sage/50"
+      <img
+        src={heroPhoto}
+        alt="Mother-to-be sitting in shallow water at sunset, cradling her belly"
+        className="absolute inset-0 h-full w-full object-cover"
+        style={{ objectPosition: "center 35%" }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-charcoal/25 via-charcoal/10 to-charcoal/30" />
-      <span className="absolute right-5 top-6 z-10 font-sans text-[0.58rem] uppercase tracking-luxe text-ivory/45">
-        Replace with hero photo
-      </span>
+      <div className="absolute inset-0 bg-gradient-to-b from-charcoal/35 via-charcoal/20 to-charcoal/45" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-2xl flex-col items-center px-6 text-center">
         <Logo className="mb-6 h-11 text-ivory/95" />
