@@ -256,7 +256,7 @@ export function Journey() {
             {/* Calm scrim: keeps the photo present, the words in focus */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-b from-charcoal/45 via-charcoal/25 to-charcoal/60"
+              className="absolute inset-0 bg-gradient-to-b from-charcoal/50 via-charcoal/35 to-charcoal/65"
             />
             <div className="relative z-10 text-ivory">
               <p className="font-serif text-2xl text-ivory/80">{step.n}</p>
