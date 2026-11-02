@@ -184,6 +184,9 @@ const journey = [
       "What do you want your child to feel, always? What did you need when you were small?",
       "We gather words, emotions, fragments of truth.",
     ],
+    photo: jungleMist,
+    alt: "Mist drifting over a quiet green mountain valley",
+    position: "center 30%",
   },
   {
     n: "2.",
@@ -193,6 +196,9 @@ const journey = [
       "Simple. Repetitive. Natural.",
       "Something your body can remember without effort.",
     ],
+    photo: jungleLeaves,
+    alt: "Soft green jungle leaves catching gentle light",
+    position: "center",
   },
   {
     n: "3.",
@@ -202,6 +208,9 @@ const journey = [
       "Soft piano, guitar, or minimal textures.",
       "Nothing overwhelming. Just what supports your voice.",
     ],
+    photo: jungleValley,
+    alt: "Morning mist rising through a lush rainforest valley",
+    position: "center 45%",
   },
   {
     n: "4.",
@@ -211,6 +220,9 @@ const journey = [
       "Not perfectly. But honestly.",
       "We record it and shape it into a piece you can keep forever.",
     ],
+    photo: jungleWaterfall,
+    alt: "A jungle waterfall flowing over dark rocks",
+    position: "center 40%",
   },
 ];
 
@@ -231,17 +243,27 @@ export function Journey() {
             as="article"
             key={step.n}
             delay={i * 90}
-            className="relative flex min-h-[26rem] flex-col justify-center overflow-hidden px-8 py-14 text-center"
+            className="relative flex min-h-[28rem] flex-col justify-center overflow-hidden bg-sand-deep px-8 py-16 text-center sm:min-h-[30rem]"
           >
+            <img
+              src={step.photo.url}
+              alt={step.alt}
+              loading="lazy"
+              decoding="async"
+              style={{ objectPosition: step.position }}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            {/* Calm scrim: keeps the photo present, the words in focus */}
             <div
-              role="img"
-              aria-label="Calm ocean horizon"
-              className="absolute inset-0 bg-gradient-to-b from-sage/60 via-taupe/70 to-charcoal/60"
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-b from-charcoal/45 via-charcoal/25 to-charcoal/60"
             />
             <div className="relative z-10 text-ivory">
-              <p className="font-serif text-2xl text-ivory/90">{step.n}</p>
-              <h3 className="mt-2 font-serif text-2xl">{step.title}</h3>
-              <div className="mt-6 space-y-4 font-sans text-sm leading-relaxed text-ivory/85">
+              <p className="font-serif text-2xl text-ivory/80">{step.n}</p>
+              <h3 className="mt-2 font-serif text-2xl drop-shadow-[0_1px_12px_oklch(0.33_0.012_70/0.55)]">
+                {step.title}
+              </h3>
+              <div className="mt-6 space-y-4 font-sans text-sm leading-relaxed text-ivory/90">
                 {step.lines.map((l) => (
                   <p key={l}>{l}</p>
                 ))}
