@@ -6,6 +6,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import jungleMist from "@/assets/photos/jungle-mist.png.asset.json";
+import jungleLeaves from "@/assets/photos/jungle-leaves.png.asset.json";
+import jungleValley from "@/assets/photos/jungle-valley.png.asset.json";
+import jungleWaterfall from "@/assets/photos/jungle-waterfall.png.asset.json";
 import { Reveal } from "@/components/site/Reveal";
 import { CTA } from "@/components/site/CTA";
 import { Logo } from "@/components/site/Logo";
