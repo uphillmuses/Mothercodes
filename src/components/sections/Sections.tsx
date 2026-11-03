@@ -10,6 +10,7 @@ import jungleMist from "@/assets/photos/jungle-mist.png.asset.json";
 import jungleLeaves from "@/assets/photos/jungle-leaves.png.asset.json";
 import jungleValley from "@/assets/photos/jungle-valley.png.asset.json";
 import jungleWaterfall from "@/assets/photos/jungle-waterfall.png.asset.json";
+import guidePdf from "@/assets/guide/mother-codes-reflection-guide.pdf.asset.json";
 import { Reveal } from "@/components/site/Reveal";
 import { CTA } from "@/components/site/CTA";
 import { Logo } from "@/components/site/Logo";
@@ -20,7 +21,11 @@ import babyFoot from "@/assets/photos/felix-515.jpg";
 import gardenMother from "@/assets/photos/felix-292.jpg";
 import poolMother from "@/assets/photos/felix-501.jpg";
 import grassMother from "@/assets/photos/felix-352.jpg";
-import { submitDiscoveryRequest } from "@/lib/forms.functions";
+import {
+  submitDiscoveryRequest,
+  submitGuideSignup,
+} from "@/lib/forms.functions";
+import { WHATSAPP_URL } from "@/lib/site-config";
 import { SPOTIFY_EMBED_URL, WEBSITE_LABEL, WEBSITE_URL } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
