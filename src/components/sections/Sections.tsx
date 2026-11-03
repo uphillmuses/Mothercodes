@@ -443,42 +443,41 @@ export function VoiceBand() {
 /* Testimonials                                                      */
 /* ----------------------------------------------------------------- */
 
-const testimonials = [
-  {
-    quote: "Review 1 quote here",
-    name: "Name",
-    role: "Musical experience",
-  },
-  {
-    quote: "Review 2 quote here",
-    name: "Name",
-    role: "Musical experience",
-  },
-];
-
 export function Testimonials() {
   return (
     <section className="relative bg-ivory px-6 py-24 sm:px-10 sm:py-32">
       <Flower className="absolute right-8 top-1/2 hidden h-6 w-6 text-gold lg:block" />
-      <div className="mx-auto grid max-w-4xl gap-6 sm:grid-cols-2">
-        {testimonials.map((t, i) => (
-          <Reveal as="figure" key={i} delay={i * 100} className="relative overflow-hidden rounded-sm">
-            <Photo
-              src={i % 2 === 0 ? grassMother : poolMother}
-              alt="Mother and child together outdoors"
-              ratio="3 / 4"
-              rounded={false}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/10 to-transparent" />
-            <figcaption className="absolute inset-x-0 bottom-0 p-7 text-center text-ivory">
-              <p className="font-sans text-sm text-ivory/90">{t.quote}</p>
-              <p className="mt-4 font-serif text-xl">&ndash; {t.name}</p>
-              <p className="mt-1 font-sans text-[0.62rem] uppercase tracking-luxe text-ivory/80">
-                {t.role}
-              </p>
-            </figcaption>
-          </Reveal>
-        ))}
+      <div className="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <Reveal>
+          <Photo
+            src={grassMother}
+            alt="Mother crouching in the grass with her baby"
+            ratio="4 / 5"
+          />
+        </Reveal>
+        <Reveal as="figure" delay={120} className="text-center lg:text-left">
+          <Eyebrow className="hidden lg:block">In a mother&rsquo;s words</Eyebrow>
+          <blockquote className="mt-10 space-y-6 font-serif text-xl italic leading-relaxed text-charcoal sm:text-2xl">
+            <p>
+              &ldquo;Hilda turned my own sung lullaby into a beautiful musical
+              recording, with its own music and production.
+            </p>
+            <p>
+              A timeless gift I can recommend to every mother and father: let a
+              song this connected to your children be captured as a lasting
+              musical memory. For me it is a gift I am deeply grateful for &mdash;
+              something from their little years that they can listen back to
+              later, and that will always bring a feeling of warmth,
+              recognition and comfort.&rdquo;
+            </p>
+          </blockquote>
+          <figcaption className="mt-8">
+            <p className="font-serif text-lg tracking-wide-sm">&ndash; Liz</p>
+            <p className="mt-1 font-sans text-[0.62rem] uppercase tracking-luxe text-muted-foreground">
+              Mother
+            </p>
+          </figcaption>
+        </Reveal>
       </div>
     </section>
   );
