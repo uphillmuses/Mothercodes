@@ -1,5 +1,6 @@
 import { CTA } from "@/components/site/CTA";
 import { Logo } from "@/components/site/Logo";
+import { WHATSAPP_URL } from "@/lib/site-config";
 import heroPhoto from "@/assets/photos/photo-45.jpg";
 
 export function Hero() {
@@ -25,7 +26,12 @@ export function Hero() {
         <p className="max-w-md font-serif text-lg italic text-ivory/90 sm:text-2xl">
           A personal song, created by you, for your child.
         </p>
-        <CTA href="#book" variant="light" className="mt-10">
+        <p className="mt-5 max-w-md font-serif text-base italic text-ivory/85 sm:text-xl">
+          You don&rsquo;t need to be musical, only willing.
+          <br />
+          Your heart and voice already know.
+        </p>
+        <CTA href={WHATSAPP_URL} external variant="light" className="mt-10">
           Begin Your Song
         </CTA>
       </div>
