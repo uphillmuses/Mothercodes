@@ -10,6 +10,7 @@ import jungleMist from "@/assets/photos/jungle-mist.png.asset.json";
 import jungleLeaves from "@/assets/photos/jungle-leaves.png.asset.json";
 import jungleValley from "@/assets/photos/jungle-valley.png.asset.json";
 import jungleWaterfall from "@/assets/photos/jungle-waterfall.png.asset.json";
+import guidePdf from "@/assets/guide/mother-codes-reflection-guide.pdf.asset.json";
 import { Reveal } from "@/components/site/Reveal";
 import { CTA } from "@/components/site/CTA";
 import { Logo } from "@/components/site/Logo";
@@ -20,7 +21,11 @@ import babyFoot from "@/assets/photos/felix-515.jpg";
 import gardenMother from "@/assets/photos/felix-292.jpg";
 import poolMother from "@/assets/photos/felix-501.jpg";
 import grassMother from "@/assets/photos/felix-352.jpg";
-import { submitDiscoveryRequest } from "@/lib/forms.functions";
+import {
+  submitDiscoveryRequest,
+  submitGuideSignup,
+} from "@/lib/forms.functions";
+import { WHATSAPP_URL } from "@/lib/site-config";
 import { SPOTIFY_EMBED_URL, WEBSITE_LABEL, WEBSITE_URL } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
@@ -407,6 +412,10 @@ export function CalledPractical() {
               </p>
             ))}
           </div>
+          <p className="mt-8 border-t border-ivory/30 pt-6 font-sans text-[0.8rem] leading-relaxed text-ivory/80">
+            The range reflects the hours of care added to finalise your song
+            &mdash; the mixing, mastering and production.
+          </p>
         </div>
       </Reveal>
     </section>
@@ -528,6 +537,127 @@ export function About() {
 }
 
 /* ----------------------------------------------------------------- */
+/* Free guide — lead magnet                                          */
+/* ----------------------------------------------------------------- */
+
+export function LeadMagnet() {
+  const submit = useServerFn(submitGuideSignup);
+  const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
+  const [error, setError] = useState("");
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setStatus("loading");
+    setError("");
+    const form = new FormData(e.currentTarget);
+    try {
+      const res = await submit({
+        data: {
+          name: String(form.get("name") || ""),
+          email: String(form.get("email") || ""),
+        },
+      });
+      if (res.ok) setStatus("done");
+      else {
+        setStatus("error");
+        setError(res.error);
+      }
+    } catch {
+      setStatus("error");
+      setError("Please check your details and try again.");
+    }
+  }
+
+  return (
+    <section id="guide" className="bg-sage px-6 py-24 sm:px-10 sm:py-32">
+      <div className="mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <Reveal>
+          <Eyebrow>Free guide</Eyebrow>
+          <h2 className="font-serif text-3xl leading-[1.15] text-charcoal sm:text-4xl">
+            The Mother Codes Reflection Guide
+          </h2>
+          <p className="mt-8 max-w-md font-sans text-[0.95rem] leading-relaxed text-charcoal/85">
+            A gentle companion for the journey: quiet questions and small
+            practices to help you find the words and feelings you want to carry
+            into your child&rsquo;s song &mdash; before we ever write a note.
+          </p>
+          <Logo className="mt-10 h-8 text-charcoal/80" />
+        </Reveal>
+
+        <Reveal delay={120}>
+          <div className="rounded-sm bg-ivory/95 p-7 shadow-xl backdrop-blur sm:p-9">
+            {status === "done" ? (
+              <div className="py-8 text-center">
+                <Logo className="mx-auto mb-4 h-8 text-gold" />
+                <p className="font-serif text-2xl text-charcoal">
+                  The guide is yours.
+                </p>
+                <p className="mt-3 font-sans text-sm text-muted-foreground">
+                  Find a quiet moment, take a cup of tea, and let the questions
+                  do their work.
+                </p>
+                <a
+                  href={guidePdf.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-8 inline-flex items-center justify-center gap-2 rounded-sm bg-charcoal px-8 py-3.5 font-sans text-[0.72rem] uppercase tracking-luxe text-ivory transition-colors hover:bg-charcoal/85"
+                >
+                  Download the guide
+                </a>
+              </div>
+            ) : (
+              <form onSubmit={onSubmit} className="space-y-5">
+                <p className="font-serif text-xl text-charcoal">
+                  Receive the guide, free.
+                </p>
+                <div>
+                  <label htmlFor="g-name" className="mb-2 block font-sans text-sm text-charcoal">
+                    Name
+                  </label>
+                  <input
+                    id="g-name"
+                    name="name"
+                    required
+                    maxLength={100}
+                    className="w-full rounded-sm border border-border bg-ivory px-4 py-3 font-sans text-sm text-charcoal outline-none transition-colors focus:border-gold"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="g-email" className="mb-2 block font-sans text-sm text-charcoal">
+                    Email
+                  </label>
+                  <input
+                    id="g-email"
+                    name="email"
+                    type="email"
+                    required
+                    maxLength={255}
+                    className="w-full rounded-sm border border-border bg-ivory px-4 py-3 font-sans text-sm text-charcoal outline-none transition-colors focus:border-gold"
+                  />
+                </div>
+                {status === "error" && (
+                  <p className="font-sans text-xs text-destructive">{error}</p>
+                )}
+                <button
+                  type="submit"
+                  disabled={status === "loading"}
+                  className="w-full rounded-sm bg-charcoal px-8 py-3.5 font-sans text-[0.72rem] uppercase tracking-luxe text-ivory transition-colors hover:bg-charcoal/85 disabled:opacity-60"
+                >
+                  {status === "loading" ? "Sending\u2026" : "Send me the guide"}
+                </button>
+                <p className="text-center font-sans text-[0.68rem] text-muted-foreground">
+                  Your details are kept private. Never submit passwords.
+                </p>
+              </form>
+            )}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ----------------------------------------------------------------- */
 /* FAQ                                                               */
 /* ----------------------------------------------------------------- */
 
@@ -624,6 +754,12 @@ export function BeginYourSong() {
           <p className="mt-10 max-w-sm font-serif text-lg italic text-ivory/90">
             Would you like to start an intentional creative music journey? Send me
             a message.
+          </p>
+          <CTA href={WHATSAPP_URL} external variant="light" className="mt-8">
+            Message me on WhatsApp
+          </CTA>
+          <p className="mt-4 font-sans text-[0.68rem] uppercase tracking-wide-sm text-ivory/70">
+            Or send the form beside you
           </p>
         </Reveal>
 

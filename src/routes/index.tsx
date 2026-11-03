@@ -11,6 +11,7 @@ import {
   VoiceBand,
   Testimonials,
   About,
+  LeadMagnet,
   Faq,
   BeginYourSong,
   Footer,
@@ -84,6 +85,7 @@ function Index() {
         <VoiceBand />
         <Testimonials />
         <About />
+        <LeadMagnet />
         <Faq />
         <BeginYourSong />
       </main>
