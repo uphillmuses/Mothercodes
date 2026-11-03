@@ -412,6 +412,10 @@ export function CalledPractical() {
               </p>
             ))}
           </div>
+          <p className="mt-8 border-t border-ivory/30 pt-6 font-sans text-[0.8rem] leading-relaxed text-ivory/80">
+            The range reflects the hours of care added to finalise your song
+            &mdash; the mixing, mastering and production.
+          </p>
         </div>
       </Reveal>
     </section>
@@ -629,6 +633,12 @@ export function BeginYourSong() {
           <p className="mt-10 max-w-sm font-serif text-lg italic text-ivory/90">
             Would you like to start an intentional creative music journey? Send me
             a message.
+          </p>
+          <CTA href={WHATSAPP_URL} external variant="light" className="mt-8">
+            Message me on WhatsApp
+          </CTA>
+          <p className="mt-4 font-sans text-[0.68rem] uppercase tracking-wide-sm text-ivory/70">
+            Or send the form beside you
           </p>
         </Reveal>
 
