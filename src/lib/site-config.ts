@@ -5,10 +5,9 @@
 export const SPOTIFY_EMBED_URL =
   "https://open.spotify.com/embed/artist/47SFL7zHeuUz5zufzbXOjP?utm_source=generator";
 
-// WhatsApp direct message. Replace the number (digits only, with country code)
-// when the real number is known.
+// WhatsApp direct message for Hilda, using the international number format.
 export const WHATSAPP_URL =
-  "https://wa.me/0000000000?text=Hello%20Hilda%2C%20I%20would%20like%20to%20begin%20my%20song.";
+  "https://wa.me/358452500069?text=Hello%20Hilda%2C%20I%20would%20like%20to%20begin%20my%20song.";
 
 // Footer brand line + website label.
 export const WEBSITE_LABEL = "The Music Atelier";
